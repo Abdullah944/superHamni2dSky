@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://wpj586x1gmf0"]
+
+[ext_resource type="Script" uid="uid://40v78bbl4mkq" path="res://Backgrounds/Script/background.gd" id="1_8u8gq"]
+[ext_resource type="Texture2D" uid="uid://d3eihr5vra5w2" path="res://Backgrounds/level1/level1BK.png" id="2_s53bv"]
+
+[node name="Background" type="Node2D"]
+script = ExtResource("1_8u8gq")
+
+[node name="Level1Bk" type="Sprite2D" parent="."]
+scale = Vector2(0.24414063, 0.6)
+texture = ExtResource("2_s53bv")
+
+[node name="Level1Bk2" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+scale = Vector2(0.24414063, 0.6)
+texture = ExtResource("2_s53bv")

@@ -1,0 +1,141 @@
+[gd_scene load_steps=8 format=3 uid="uid://qxnf0754gekv"]
+
+[ext_resource type="Script" uid="uid://dohqwn8an46d0" path="res://Menu/Scripts/story.gd" id="1_story"]
+[ext_resource type="Texture2D" uid="uid://d0n3b6mpbirfo" path="res://story/super hamni_story.png" id="2_hero_img"]
+[ext_resource type="Texture2D" uid="uid://c1p7g7g6gy7ks" path="res://story/story_enemy.png" id="3_enemy_img"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_text_box"]
+bg_color = Color(0, 0, 0, 0.7)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.2, 0.2, 0.4, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3"]
+bg_color = Color(0.1, 0.1, 0.3, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.3, 0.3, 0.5, 1)
+
+[node name="Story" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_story")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.87566024, 0.7782582, 0.52649885, 1)
+
+[node name="HeroImage" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -2307.0
+offset_right = 398.0
+offset_bottom = -1957.0
+grow_vertical = 0
+texture = ExtResource("2_hero_img")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HeroTextBox" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -741.0
+offset_top = 174.0
+offset_right = -341.0
+offset_bottom = 424.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_text_box")
+
+[node name="HeroText" type="Label" parent="HeroTextBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 26.0
+offset_right = -22.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "I will go to Kuwait..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="EnemyImage" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -343.0
+offset_top = 668.0
+offset_right = 7.0
+offset_bottom = 1018.0
+grow_horizontal = 0
+texture = ExtResource("3_enemy_img")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EnemyTextBox" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 377.0
+offset_top = -1744.0
+offset_right = 777.0
+offset_bottom = -1494.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_text_box")
+
+[node name="EnemyText" type="Label" parent="EnemyTextBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = 16.0
+offset_right = -22.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "welcome "
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SkipButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -186.0
+offset_top = -2344.0
+offset_right = -86.0
+offset_bottom = -2294.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_1")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2")
+text = "Skip"

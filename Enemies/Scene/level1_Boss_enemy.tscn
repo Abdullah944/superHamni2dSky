@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3 uid="uid://k3xv66o0scnu"]
+
+[ext_resource type="Script" uid="uid://dl4yp7mypkmyb" path="res://Enemies/Script/boss_enemy.gd" id="1_boss"]
+[ext_resource type="Texture2D" uid="uid://2736w5c2151o" path="res://Enemies/Assests/smallEnemy.png" id="2_lr3ot"]
+[ext_resource type="Script" uid="uid://dmtklmpanjbkp" path="res://Components/Entity/movement_component.gd" id="3_xs83i"]
+[ext_resource type="Script" uid="uid://f0wdtjv0pgvj" path="res://Components/Entity/health_component.gd" id="4_1cf1u"]
+[ext_resource type="PackedScene" uid="uid://bup0lwa3cu4kr" path="res://Enemies/Scene/small_enemy.tscn" id="5_enemy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
+
+[node name="Boss1_Enemy" type="CharacterBody2D"]
+scale = Vector2(1, 0.8400001)
+collision_layer = 4
+script = ExtResource("1_boss")
+enemy_scene = ExtResource("5_enemy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.08116822, 0.07334725)
+texture = ExtResource("2_lr3ot")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+scale = Vector2(3.2581813, 3.9130564)
+shape = SubResource("CircleShape2D_enemy")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+scale = Vector2(1.9011147, 2.7496705)
+rect = Rect2(-15, -15, 30, 30)
+
+[node name="MovementComponent" type="Node" parent="."]
+script = ExtResource("3_xs83i")
+speed = 250.0
+use_input = false
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("4_1cf1u")

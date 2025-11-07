@@ -1,0 +1,45 @@
+[gd_scene load_steps=2 format=3 uid="uid://dls8vjw46hlns"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8gbba"]
+size = Vector2(20, 541)
+
+[node name="Walls" type="Node"]
+
+[node name="RightWall" type="StaticBody2D" parent="." groups=["walls"]]
+position = Vector2(136.5, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_8gbba")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RightWall"]
+position = Vector2(0, 542)
+shape = SubResource("RectangleShape2D_8gbba")
+
+[node name="LeftWall" type="StaticBody2D" parent="." groups=["walls"]]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="LeftWall"]
+position = Vector2(-135, 1)
+shape = SubResource("RectangleShape2D_8gbba")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="LeftWall"]
+position = Vector2(-135, 542.5)
+shape = SubResource("RectangleShape2D_8gbba")
+
+[node name="TopWall" type="StaticBody2D" parent="." groups=["walls"]]
+position = Vector2(-237, -947)
+rotation = -0.0021333515
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="TopWall"]
+position = Vector2(236.09868, 891.5058)
+rotation = 1.5702033
+shape = SubResource("RectangleShape2D_8gbba")
+
+[node name="DownWall" type="StaticBody2D" parent="." groups=["walls"]]
+position = Vector2(-237.00002, -624.00006)
+rotation = -0.0021333515
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="DownWall"]
+position = Vector2(236.09868, 891.5058)
+rotation = 1.5702033
+shape = SubResource("RectangleShape2D_8gbba")

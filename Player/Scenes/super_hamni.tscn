@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3 uid="uid://dk0l088py3y7l"]
+
+[ext_resource type="Script" uid="uid://cfeyoqav3hcyl" path="res://Player/scripts/super_hamni.gd" id="1_7v88n"]
+[ext_resource type="Texture2D" uid="uid://divn5fca0bse" path="res://Player/assests/SHForward.png" id="1_qxlrp"]
+[ext_resource type="Script" path="res://Components/Entity/movement_component.gd" id="2_movement"]
+[ext_resource type="Script" path="res://Components/shooting_component.gd" id="3_shooting"]
+[ext_resource type="Script" path="res://Components/Entity/health_component.gd" id="4_health"]
+[ext_resource type="PackedScene" uid="uid://c66wptv405pfy" path="res://Bullets/Scenes/small_bullet.tscn" id="4_bullet"]
+[ext_resource type="Script" path="res://Player/scripts/follow_camera.gd" id="5_camera"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bo1nx"]
+height = 44.0
+
+[node name="SuperHamni" type="CharacterBody2D"]
+script = ExtResource("1_7v88n")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+scale = Vector2(0.06, 0.06)
+texture = ExtResource("1_qxlrp")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(0, -30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0)
+shape = SubResource("CapsuleShape2D_bo1nx")
+
+[node name="MovementComponent" type="Node" parent="."]
+script = ExtResource("2_movement")
+speed = 300.0
+use_input = true
+
+[node name="ShootingComponent" type="Node" parent="."]
+script = ExtResource("3_shooting")
+bullet_scene = ExtResource("4_bullet")
+bullet_speed = 150.0
+shoot_direction = Vector2(0, -1)
+debug_mode = true
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("4_health")
+max_health = 30.0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, 0)
+zoom = Vector2(1.0, 1.0)
+position_smoothing_enabled = true
+position_smoothing_speed = 5.0
+script = ExtResource("5_camera")
+
+[node name="HitSoundPlayer" type="AudioStreamPlayer" parent="."]

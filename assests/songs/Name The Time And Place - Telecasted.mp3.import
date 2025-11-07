@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c6sssa2gv45t8"
+path="res://.godot/imported/Name The Time And Place - Telecasted.mp3-4a1a3b4e09a9eb6c8aa9e49b578c2f44.mp3str"
+
+[deps]
+
+source_file="res://assests/songs/Name The Time And Place - Telecasted.mp3"
+dest_files=["res://.godot/imported/Name The Time And Place - Telecasted.mp3-4a1a3b4e09a9eb6c8aa9e49b578c2f44.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
